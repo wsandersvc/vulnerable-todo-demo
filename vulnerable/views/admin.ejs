@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+<h1>Users</h1>
+<ul>
+<% users.forEach(function (u) { %>
+  <li data-username="<%= u.username %>"><%= u.username %> (<%= u.role %>)
+    <form method="post" action="/admin/users/<%= u.id %>/delete"><button type="submit">Delete</button></form>
+  </li>
+<% }) %>
+</ul>
+<%- include('partials/footer') %>

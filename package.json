@@ -1,0 +1,7 @@
+{
+  "name": "veracode-demo-tests",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

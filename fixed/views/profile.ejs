@@ -1,0 +1,10 @@
+<%- include('partials/header') %>
+<h1>Profile</h1>
+<p class="bio"><%= settings.bio %></p>
+<form method="post" action="/profile"><input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <label>Display name <input name="displayName" value="<%= settings.displayName %>"></label>
+  <label>Bio <textarea name="bio"><%= settings.bio %></textarea></label>
+  <label>Theme <input name="theme" value="<%= settings.theme %>"></label>
+  <button type="submit">Save</button>
+</form>
+<%- include('partials/footer') %>

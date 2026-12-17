@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<h1><%- todo.title %></h1>
+<div class="notes"><%- notesHtml %></div>
+<h2>Edit</h2>
+<form method="post" action="/todos/<%= todo.id %>">
+  <label>Title <input name="title" value="<%= todo.title %>"></label>
+  <label>Notes <textarea name="notes"><%= todo.notes %></textarea></label>
+  <label><input type="checkbox" name="done" value="1" <%= todo.done ? 'checked' : '' %>> Done</label>
+  <button type="submit">Save</button>
+</form>
+<form method="post" action="/todos/<%= todo.id %>/delete"><button type="submit">Delete</button></form>
+<h2>Attachment</h2>
+<% if (todo.attachment) { %><p><a href="/files/download?name=<%= encodeURIComponent(todo.attachment) %>">Download attachment</a></p><% } %>
+<form method="post" action="/todos/<%= todo.id %>/attachment" enctype="multipart/form-data">
+  <input type="file" name="file">
+  <button type="submit">Upload</button>
+</form>
+<form method="post" action="/todos/<%= todo.id %>/share"><button type="submit">Create share link</button></form>
+<p><a href="/todos">Back</a></p>
+<%- include('partials/footer') %>

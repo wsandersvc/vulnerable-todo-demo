@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Vulnerable To-Do Demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
+    nav a, nav form { display: inline; margin-right: 1rem; }
+    .banner { background: #fee; border: 1px solid #c33; padding: .5rem 1rem; margin-bottom: 1rem; }
+    .error { color: #a00; }
+    li.done .title { text-decoration: line-through; }
+  </style>
+</head>
+<body class="theme-<%= typeof theme !== 'undefined' ? theme : 'light' %>">
+  <div class="banner">Intentionally vulnerable demo application. Never deploy.</div>
+  <nav>
+    <a href="/todos">Todos</a>
+    <a href="/profile">Profile</a>
+    <a href="/admin">Admin</a>
+    <form method="post" action="/logout"><button type="submit">Log out</button></form>
+  </nav>
+  <hr>
